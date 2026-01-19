@@ -1,17 +1,20 @@
-# This Makefile is meant to be used by people that do not usually work
-# with Go source code. If you know what GOPATH is then you probably
-# don't need to bother with make.
+# Makefile pour Resist (Fork Geth)
 
-.PHONY: geth android ios evm all test clean
+.PHONY: geth Gresist android ios evm all test clean
 
 GOBIN = ./build/bin
 GO ?= latest
 GORUN = env GO111MODULE=on go run
 
+# C'est ici qu'on change la magie !
 geth:
-	$(GORUN) build/ci.go install ./cmd/geth
+	@echo "Building Gresist..."
+	env GO111MODULE=on go build -o $(GOBIN)/Gresist ./cmd/geth
 	@echo "Done building."
-	@echo "Run \"$(GOBIN)/geth\" to launch geth."
+	@echo "Run \"$(GOBIN)/\" to launch your node."
+
+# J'ai ajouté un alias pour que tu puisses aussi taper "make Gresist"
+Gresist: geth
 
 all:
 	$(GORUN) build/ci.go install

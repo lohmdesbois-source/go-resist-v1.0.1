@@ -20,11 +20,8 @@ import (
 	"fmt"
 	"os"
 	"runtime"
-	"strconv"
 	"strings"
-
-	"github.com/ethereum/go-ethereum/cmd/utils"
-	"github.com/ethereum/go-ethereum/consensus/ethash"
+	
 	"github.com/ethereum/go-ethereum/params"
 	"github.com/urfave/cli/v2"
 )
@@ -42,6 +39,7 @@ var (
 			params.VersionWithCommit(gitCommit, gitDate),
 			runtime.GOOS, runtime.GOARCH, runtime.Version()),
 	}
+	/*
 	makecacheCommand = &cli.Command{
 		Action:    makecache,
 		Name:      "makecache",
@@ -66,6 +64,7 @@ This command exists to support the system testing project.
 Regular users do not need to execute it.
 `,
 	}
+	*/
 	versionCommand = &cli.Command{
 		Action:    version,
 		Name:      "version",
@@ -97,6 +96,7 @@ and displays information about any security vulnerabilities that affect the curr
 	}
 )
 
+/*
 // makecache generates an ethash verification cache into the provided folder.
 func makecache(ctx *cli.Context) error {
 	args := ctx.Args().Slice()
@@ -126,6 +126,7 @@ func makedag(ctx *cli.Context) error {
 
 	return nil
 }
+*/
 
 func version(ctx *cli.Context) error {
 	fmt.Println(strings.Title(clientIdentifier))

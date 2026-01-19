@@ -1,0 +1,28 @@
+{
+  "config": {
+    "chainId": 6426,
+    "homesteadBlock": 0,
+    "eip150Block": 0,
+    "eip155Block": 0,
+    "eip158Block": 0,
+    "byzantiumBlock": 0,
+    "constantinopleBlock": 0,
+    "petersburgBlock": 0,
+    "istanbulBlock": 0,
+    "muirGlacierBlock": 0,
+    "berlinBlock": 0,
+    "randomx": {}
+  },
+  "nonce": "0x0",
+  "timestamp": "0x696E472C",
+  "extraData": "0x5468652074696d6520697320636f6d65203b20524553495354",
+  "gasLimit": "0x1C9C380",
+  "difficulty": "0x8000",
+  "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "coinbase": "0x0000000000000000000000000000000000000000",
+  "alloc": {
+  },
+  "number": "0x0",
+  "gasUsed": "0x0",
+  "parentHash": "0x0000000000000000000000000000000000000000000000000000000000000000"
+}

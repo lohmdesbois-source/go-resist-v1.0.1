@@ -1,18 +1,18 @@
-// Copyright 2025 The go-tht Authors Fan To Mass
-// This file is part of the go-tht library.
+// Copyright 2025 The go-resist Authors
+// This file is part of the go-resist library.
 //
 // The go-ethereum library is free software: you can redistribute it and/or modify
 // it under the terms of the GNU Lesser General Public License as published by
 // the Free Software Foundation, either version 3 of the License, or
 // (at your option) any later version.
 //
-// The go-tht library is distributed in the hope that it will be useful,
+// The go-resist library is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 // GNU Lesser General Public License for more details.
 //
 // You should have received a copy of the GNU Lesser General Public License
-// along with the go-tht library. If not, see <http://www.gnu.org/licenses/>.
+// along with the go-resist library. If not, see <http://www.gnu.org/licenses/>.
 
 package node
 
@@ -60,7 +60,7 @@ var DefaultConfig = Config{
 	WSModules:           []string{"net", "web3"},
 	GraphQLVirtualHosts: []string{"localhost"},
 	P2P: p2p.Config{
-		ListenAddr: ":30303",
+		ListenAddr: ":50505",
 		MaxPeers:   50,
 		NAT:        nat.Any(),
 	},
@@ -74,19 +74,19 @@ func DefaultDataDir() string {
 	if home != "" {
 		switch runtime.GOOS {
 		case "darwin":
-			return filepath.Join(home, "Library", "THT") // Changé de Ethereum à THT
+			return filepath.Join(home, "Library", "Resist") // <--- ICI : Mac
 		case "windows":
 			// We used to put everything in %HOME%\AppData\Roaming, but this caused
 			// problems with non-typical setups. If this fallback location exists and
 			// is non-empty, use it, otherwise DTRT and check %LOCALAPPDATA%.
-			fallback := filepath.Join(home, "AppData", "Roaming", "THT") // Changé de Ethereum à THT
+			fallback := filepath.Join(home, "AppData", "Roaming", "Resist") // <--- ICI : Win Fallback
 			appdata := windowsAppData()
 			if appdata == "" || isNonEmptyDir(fallback) {
 				return fallback
 			}
-			return filepath.Join(appdata, "THT") // Changé de Ethereum à THT
+			return filepath.Join(appdata, "Resist") // <--- ICI : Windows Principal
 		default:
-			return filepath.Join(home, ".tht") // Changé de .ethereum à .tht
+			return filepath.Join(home, ".resist") // <--- ICI : Linux (le point est important)
 		}
 	}
 	// As we cannot guess a stable location, return empty and handle later

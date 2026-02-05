@@ -442,15 +442,28 @@ func (g *Genesis) MustCommit(db ethdb.Database) *types.Block {
 	return block
 }
 
-// DefaultGenesisBlock returns the Ethereum main net genesis block.
+// DefaultGenesisBlock returns the Gresist network genesis block.
 func DefaultGenesisBlock() *Genesis {
 	return &Genesis{
-		Config:     params.MainnetChainConfig,
-		Nonce:      66,
-		ExtraData:  hexutil.MustDecode("0x11bbe8db4e347b4e8c937c1c8370e4b5ed33adb3db69cbdb7a38e1e50b1b82fa"),
-		GasLimit:   5000,
-		Difficulty: big.NewInt(17179869184),
-		Alloc:      decodePrealloc(mainnetAllocData),
+		// C'est ICI qu'on appelle ta config définie dans params/config.go
+		Config: params.MainnetChainConfig, 
+		
+		Nonce:      0,
+		
+		// Ton Timestamp (0x696E472C converti en décimal)
+		Timestamp:  1768834860, 
+		
+		// "The time is come ; RESIST"
+		ExtraData:  hexutil.MustDecode("0x5468652074696d6520697320636f6d65203b20524553495354"), 
+		
+		// Ton GasLimit (0x1C9C380 converti en décimal)
+		GasLimit:   30000000,   
+		
+		// Ta Difficulté (0x8000 converti en décimal)
+		Difficulty: big.NewInt(32768), 
+		
+		// Alloc vide = Pas de premine. Fair launch.
+		Alloc:      GenesisAlloc{}, 
 	}
 }
 
